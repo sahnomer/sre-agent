@@ -1,5 +1,7 @@
 //! `sre-agent` — AI incident investigator for AWS/EKS with a first-class eval harness.
 
+mod mcp;
+
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -46,6 +48,12 @@ enum Command {
         /// Also write the comparison as Markdown.
         #[arg(long)]
         out: Option<PathBuf>,
+    },
+    /// Serve the evidence tools over MCP (stdio).
+    Mcp {
+        /// Serve tools over a fixture directory instead of live sources.
+        #[arg(long)]
+        fixture: Option<PathBuf>,
     },
     /// List or call evidence tools directly (debugging, demos).
     Tools {
@@ -174,6 +182,11 @@ async fn main() -> anyhow::Result<()> {
             }
             Ok(())
         }
+        Command::Mcp { fixture } => {
+            let (toolbox, ctx) = toolbox_for(&config, fixture.as_deref()).await?;
+            eprintln!("sre-agent MCP server: {} tools on stdio", toolbox.specs().len());
+            mcp::EvidenceServer::new(toolbox, ctx).serve_stdio().await
+        }
         Command::Tools { fixture, action } => {
             let (toolbox, ctx) = toolbox_for(&config, fixture.as_deref()).await?;
             match action {
@@ -219,7 +232,7 @@ async fn main() -> anyhow::Result<()> {
     }
 }
 
-/// Toolbox over a fixture directory or the configured live sources (for `tools`).
+/// Toolbox over a fixture directory or the configured live sources.
 async fn toolbox_for(config: &Config, fixture: Option<&Path>) -> anyhow::Result<(Toolbox, ToolContext)> {
     match fixture {
         Some(dir) => {
