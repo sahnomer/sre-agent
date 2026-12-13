@@ -1,0 +1,32 @@
+{
+  "receiver": "sre-agent",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HighHTTP5xxRate",
+        "severity": "critical",
+        "cluster": "shop-prod",
+        "namespace": "shop",
+        "service": "orders-api"
+      },
+      "annotations": {
+        "summary": "orders-api 5xx ratio above 5% for 3m",
+        "description": "sum(rate(http_server_requests_total{service=\"orders-api\",code=~\"5..\"}[1m])) / sum(rate(http_server_requests_total{service=\"orders-api\"}[1m])) = 0.094",
+        "runbook_url": "https://wiki.example.com/runbooks/orders-api-5xx"
+      },
+      "startsAt": "2026-12-01T10:01:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "http://prometheus.monitoring:9090/graph?g0.expr=...",
+      "fingerprint": "3f1c2b7a9d8e6f50"
+    }
+  ],
+  "groupLabels": { "alertname": "HighHTTP5xxRate" },
+  "commonLabels": { "alertname": "HighHTTP5xxRate", "severity": "critical", "namespace": "shop" },
+  "commonAnnotations": { "summary": "orders-api 5xx ratio above 5% for 3m" },
+  "externalURL": "http://alertmanager.monitoring:9093",
+  "version": "4",
+  "groupKey": "{}:{alertname=\"HighHTTP5xxRate\"}",
+  "truncatedAlerts": 0
+}

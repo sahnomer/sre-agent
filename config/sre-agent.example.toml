@@ -1,0 +1,45 @@
+# sre-agent configuration. Every section is optional; unknown keys are rejected.
+# Use with: sre-agent --config config/sre-agent.example.toml investigate --alert alert.json
+
+[llm]
+# Bedrock model id or (cross-region) inference profile id. Availability differs per account
+# and region: `aws bedrock list-inference-profiles --region <r>` shows what you can call.
+# Overridden by SRE_AGENT_MODEL_ID or --model-id.
+model_id = "global.anthropic.claude-opus-5-5"
+region = "us-east-1"            # or SRE_AGENT_REGION / AWS_REGION
+# profile = "bedrock-dev"       # named AWS profile
+max_output_tokens = 16000
+# temperature is not sent by default (newer Claude models reject sampling parameters).
+# Price per million tokens, used for the cost column. Built-in defaults exist for known
+# Claude models; set this when your Bedrock price differs (regional / provisioned pricing).
+# pricing = { input_per_mtok = 4.0, output_per_mtok = 20.0 }
+# Passed verbatim as Converse `additionalModelRequestFields`; the accepted keys depend on the
+# model (check the Bedrock model parameters docs). Illustrative only:
+# additional_model_request_fields = { output_config = { effort = "high" } }
+
+[budget]
+max_steps = 16              # model turns per investigation
+max_total_tokens = 400000   # input + output tokens per investigation
+max_tool_output_chars = 6000
+
+# --- Live evidence sources (used by `investigate --alert` and `mcp` without --fixture) ---
+
+[sources.kubernetes]
+# context = "arn:aws:eks:us-east-1:123456789012:cluster/shop-prod"   # default: current context
+
+[sources.prometheus]
+url = "http://prometheus.monitoring:9090"
+# bearer_token = "..."
+
+# [sources.loki]
+# url = "http://loki.monitoring:3100"
+# default_selector = '{namespace="shop"}'
+
+[sources.cloudwatch_logs]
+log_groups = ["/aws/containerinsights/shop-prod/application"]
+
+[sources.cloudwatch_metrics]
+# region = "us-east-1"
+
+[sources.cloudtrail]
+# region = "us-east-1"
