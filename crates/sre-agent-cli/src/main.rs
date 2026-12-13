@@ -110,6 +110,9 @@ struct AgentArgs {
     /// Input + output token budget per investigation (default 400000).
     #[arg(long)]
     max_tokens: Option<u64>,
+    /// Disable Bedrock prompt caching (for models without cache-point support).
+    #[arg(long)]
+    no_prompt_cache: bool,
 }
 
 #[derive(Args)]
@@ -302,8 +305,8 @@ fn agent_config(
     })
 }
 
-async fn bedrock(config: &Config) -> Arc<dyn LlmClient> {
-    Arc::new(BedrockClient::from_config(&config.llm).await)
+async fn bedrock(config: &Config, a: &AgentArgs) -> Arc<dyn LlmClient> {
+    Arc::new(BedrockClient::from_config(&config.llm, !a.no_prompt_cache).await)
 }
 
 fn scripted(choice: LlmChoice, expected: Option<&Expected>) -> anyhow::Result<Arc<dyn LlmClient>> {
@@ -368,7 +371,7 @@ async fn investigate(config: &mut Config, args: InvestigateArgs) -> anyhow::Resu
     };
 
     let llm = match args.agent.llm {
-        LlmChoice::Bedrock => bedrock(config).await,
+        LlmChoice::Bedrock => bedrock(config, &args.agent).await,
         other => scripted(other, expected.as_ref())?,
     };
     eprintln!(
@@ -428,7 +431,7 @@ async fn run_eval(config: &mut Config, args: EvalArgs) -> anyhow::Result<()> {
 
     let factory: LlmFactory = match args.agent.llm {
         LlmChoice::Bedrock => {
-            let client = bedrock(config).await;
+            let client = bedrock(config, &args.agent).await;
             eprintln!(
                 "LIVE eval: {} case(s) × {} repeat(s) against Bedrock model {} — this calls Bedrock and costs money.",
                 cases.len(),

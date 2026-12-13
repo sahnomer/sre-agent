@@ -26,13 +26,14 @@ pub struct BedrockClient {
     client: Client,
     model_id: String,
     pricing: Option<ModelPricing>,
+    prompt_caching: bool,
     additional_fields: Option<Document>,
 }
 
 impl BedrockClient {
     /// Builds a client from the standard AWS credential/region chain plus config overrides.
     /// No network call is made until the first `converse`.
-    pub async fn from_config(cfg: &LlmConfig) -> Self {
+    pub async fn from_config(cfg: &LlmConfig, prompt_caching: bool) -> Self {
         let mut loader = aws_config::defaults(aws_config::BehaviorVersion::latest())
             .retry_config(aws_config::retry::RetryConfig::adaptive().with_max_attempts(6));
         if let Some(region) = &cfg.region {
@@ -46,6 +47,7 @@ impl BedrockClient {
             client: Client::new(&sdk_config),
             model_id: cfg.model_id.clone(),
             pricing: cfg.pricing.or_else(|| ModelPricing::for_model(&cfg.model_id)),
+            prompt_caching,
             additional_fields: cfg.additional_model_request_fields.as_ref().map(json_to_document),
         }
     }
@@ -81,13 +83,17 @@ impl LlmClient for BedrockClient {
                     .map_err(|e| LlmError::InvalidRequest(e.to_string()))
             })
             .collect::<Result<Vec<_>, _>>()?;
-        let cache_point = bt::CachePointBlock::builder()
-            .r#type(bt::CachePointType::Default)
-            .build()
-            .map_err(|e| LlmError::InvalidRequest(e.to_string()))?;
-        system.push(bt::SystemContentBlock::CachePoint(cache_point.clone()));
-        if !tools.is_empty() {
-            tools.push(bt::Tool::CachePoint(cache_point));
+        if self.prompt_caching {
+            let cache_point = || {
+                bt::CachePointBlock::builder()
+                    .r#type(bt::CachePointType::Default)
+                    .build()
+            };
+            let cp = cache_point().map_err(|e| LlmError::InvalidRequest(e.to_string()))?;
+            system.push(bt::SystemContentBlock::CachePoint(cp.clone()));
+            if !tools.is_empty() {
+                tools.push(bt::Tool::CachePoint(cp));
+            }
         }
         let mut inference = bt::InferenceConfiguration::builder().max_tokens(request.max_output_tokens as i32);
         if let Some(t) = request.temperature {

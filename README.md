@@ -193,7 +193,7 @@ cargo run --release -p sre-agent-cli -- compare eval-results/opus-5-5-*/scorecar
 - Check that the id exists in your region with `aws bedrock list-inference-profiles` (or `list-foundation-models`). An `AccessDenied` or `ValidationException` almost always means the profile isn't enabled in that account or region.
 - Cost is estimated from a built-in table of Anthropic list prices per model family (Opus/Sonnet/Haiku/Fable). If your Bedrock price differs (regional uplift, provisioned throughput), set `[llm] pricing = { input_per_mtok = …, output_per_mtok = … }`. The scorecard shows estimates, not invoices.
 - Sampling parameters (`temperature`) are **not sent** unless you configure them, because newer Claude models reject them. The agent also uses `tool_choice: auto` plus prompt instructions to finish with `submit_report`, because forced tool choice is rejected by recent models. Model-specific knobs such as effort settings can be passed through `[llm] additional_model_request_fields`.
-- Prompt caching (Converse `cachePoint` after the system prompt and the tool definitions) is on by default and cuts the cost of the repeated prefix on every turn.
+- Prompt caching (Converse `cachePoint` after the system prompt and the tool definitions) is on by default and cuts the cost of the repeated prefix on every turn. Use `--no-prompt-cache` for models that don't support it.
 
 ## Investigating real alerts
 
