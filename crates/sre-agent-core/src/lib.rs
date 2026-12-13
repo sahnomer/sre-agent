@@ -8,14 +8,22 @@
 //!   (Kubernetes, metrics, logs, CloudTrail, deploy history) and offline fixture backends.
 //! * [`agent`] — the hypothesis-driven tool-use loop with step/token budgets that ends in a
 //!   structured, evidence-cited [`report::RootCauseReport`].
+//! * [`scenario`] and [`eval`] — scenario catalog discovery and the evaluation harness that scores
+//!   reports against ground truth (category, keywords, cited evidence, red-herring penalty,
+//!   calibration, cost and latency).
+//!
+//! Live backends (Amazon Bedrock, kube-rs, Prometheus, Loki, CloudWatch, CloudTrail) live in the
+//! `sre-agent-live` crate so this crate stays fast to build and fully testable offline.
 
 pub mod agent;
 pub mod alert;
 pub mod config;
+pub mod eval;
 pub mod evidence;
 pub mod llm;
 pub mod prompt;
 pub mod report;
+pub mod scenario;
 pub mod text;
 pub mod time;
 

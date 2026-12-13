@@ -1,6 +1,6 @@
 [package]
 name = "sre-agent-core"
-description = "Core of sre-agent: LLM abstraction, agent loop, evidence tools and fixture backends"
+description = "Core of sre-agent: LLM abstraction, agent loop, evidence tools, fixture backends and eval harness"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,14 +9,17 @@ license.workspace = true
 anyhow.workspace = true
 async-trait.workspace = true
 chrono.workspace = true
+comfy-table.workspace = true
 futures.workspace = true
 regex.workspace = true
 schemars.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+serde_yaml_ng.workspace = true
 thiserror.workspace = true
 toml.workspace = true
 tracing.workspace = true
 
 [dev-dependencies]
 tokio.workspace = true
+tempfile.workspace = true
