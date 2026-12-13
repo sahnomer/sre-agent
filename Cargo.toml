@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/sre-agent-core"]
+members = ["crates/sre-agent-core", "crates/sre-agent-live"]
 
 [workspace.package]
 version = "0.1.0"
@@ -8,6 +8,7 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 
 [workspace.dependencies]
+sre-agent-core = { path = "crates/sre-agent-core" }
 anyhow = "1"
 async-trait = "0.1"
 chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
@@ -20,3 +21,6 @@ thiserror = "2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "io-std", "io-util", "fs"] }
 toml = "1"
 tracing = "0.1"
+aws-config = { version = "1", features = ["behavior-version-latest"] }
+aws-sdk-bedrockruntime = "1"
+aws-smithy-types = "1"
