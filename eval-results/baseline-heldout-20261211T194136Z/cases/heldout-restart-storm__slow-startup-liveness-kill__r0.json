@@ -1,0 +1,112 @@
+{
+  "alert": {
+    "source": "synthetic",
+    "title": "Held-out: containers restarted by failing liveness probes",
+    "status": "firing",
+    "severity": "high",
+    "description": "Restart counts climbing; some pods in CrashLoopBackOff; Events \"Liveness probe failed\" and \"Container ... failed liveness probe, will be restarted\"; 5xx / reduced capacity on the affected service",
+    "started_at": "2026-11-27T10:24:00Z",
+    "labels": {},
+    "details": [
+      "symptom: Restart counts climbing; some pods in CrashLoopBackOff",
+      "symptom: Events \"Liveness probe failed\" and \"Container ... failed liveness probe, will be restarted\"",
+      "symptom: 5xx / reduced capacity on the affected service"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.846292Z",
+  "report": {
+    "summary": "No recent deployment found; cause unknown.",
+    "root_cause_category": "other",
+    "root_cause": "No recent deployment found; cause unknown.",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "2 change(s), newest first (alert time 2026-11-27T10:24:00Z):\n- 2026-11-27T10:00:05Z (23m before alert) rollout deployment/billing-worker ns=billing revision 22 (current) images=[billing-worker:7.0.0] change-cause=\"\"\n- 2026-11-02T11:18:30Z (35945m before alert) rollout deployment/billing-worker ns=billing revision 21 images=[billing-worker:6.4.3] change-cause=\"\"\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 4008,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4108,
+        "output_tokens": 205,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 3,
+      "usage": {
+        "input_tokens": 4467,
+        "output_tokens": 122,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 12583,
+    "output_tokens": 331,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

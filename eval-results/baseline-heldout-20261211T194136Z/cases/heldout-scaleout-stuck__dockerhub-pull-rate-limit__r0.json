@@ -1,0 +1,112 @@
+{
+  "alert": {
+    "source": "synthetic",
+    "title": "Held-out: HPA scales out during a traffic event but new replicas never start",
+    "status": "firing",
+    "severity": "critical",
+    "description": "HPA raised replicas from 12 to 30; only 19 become Ready; 5xx and latency at the ingress during the traffic peak; Karpenter launched new nodes; the stuck pods are on them",
+    "started_at": "2026-11-27T19:25:00Z",
+    "labels": {},
+    "details": [
+      "symptom: HPA raised replicas from 12 to 30; only 19 become Ready",
+      "symptom: 5xx and latency at the ingress during the traffic peak",
+      "symptom: Karpenter launched new nodes; the stuck pods are on them"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.851635Z",
+  "report": {
+    "summary": "No recent deployment found; cause unknown.",
+    "root_cause_category": "other",
+    "root_cause": "No recent deployment found; cause unknown.",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "1 change(s), newest first (alert time 2026-11-27T19:25:00Z):\n- 2026-11-27T18:40:03Z (44m before alert) rollout deployment/storefront ns=web revision 41 (current) images=[storefront:5.3.0,envoy:v1.31.2] change-cause=\"\"\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 4117,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4181,
+        "output_tokens": 206,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 3,
+      "usage": {
+        "input_tokens": 4540,
+        "output_tokens": 122,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 12838,
+    "output_tokens": 332,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

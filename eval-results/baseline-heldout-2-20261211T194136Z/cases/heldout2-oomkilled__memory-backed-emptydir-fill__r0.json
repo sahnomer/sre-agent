@@ -1,0 +1,111 @@
+{
+  "alert": {
+    "source": "synthetic",
+    "title": "Held-out 2: containers OOMKilled although the application looks fine",
+    "status": "firing",
+    "severity": "high",
+    "description": "Container restarts with last termination reason OOMKilled (exit code 137); The application's own memory metrics look healthy",
+    "started_at": "2026-12-08T11:00:00Z",
+    "labels": {},
+    "details": [
+      "symptom: Container restarts with last termination reason OOMKilled (exit code 137)",
+      "symptom: The application's own memory metrics look healthy"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.880092Z",
+  "report": {
+    "summary": "No recent deployment found; cause unknown.",
+    "root_cause_category": "other",
+    "root_cause": "No recent deployment found; cause unknown.",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "3 change(s), newest first (alert time 2026-12-08T11:00:00Z):\n- 2026-12-06T10:03:44Z (2936m before alert) config configmap/thumbnailer-magick-policy ns=media modified (managers: kubectl-edit)\n- 2026-11-28T15:02:00Z (14158m before alert) rollout deployment/thumbnailer ns=media revision 22 (current) images=[thumbnailer:2.19.0] change-cause=\"scratch volume on tmpfs (PR #418: 3x faster resize of large originals)\"\n- 2026-11-20T09:31:00Z (26009m before alert) rollout deployment/thumbnailer ns=media revision 21 images=[thumbnailer:2.19.0] change-cause=\"thumbnailer 2.19.0: pillow-simd 9.5 -> 10.4\"\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 3987,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4145,
+        "output_tokens": 238,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 3,
+      "usage": {
+        "input_tokens": 4551,
+        "output_tokens": 122,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 12683,
+    "output_tokens": 364,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

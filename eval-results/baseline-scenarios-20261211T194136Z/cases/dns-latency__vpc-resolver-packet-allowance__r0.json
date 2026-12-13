@@ -1,0 +1,100 @@
+{
+  "alert": {
+    "source": "synthetic",
+    "title": "Intermittent DNS lookup timeouts in application pods",
+    "status": "firing",
+    "severity": "medium",
+    "description": "Application logs \"lookup <name> on 172.20.0.10:53 ... i/o timeout\" / UnknownHostException; Calls to dependencies fail intermittently; retries usually succeed; CoreDNS pods are Running",
+    "started_at": "2026-12-01T12:39:00Z",
+    "labels": {},
+    "details": [
+      "symptom: Application logs \"lookup <name> on 172.20.0.10:53 ... i/o timeout\" / UnknownHostException",
+      "symptom: Calls to dependencies fail intermittently; retries usually succeed",
+      "symptom: CoreDNS pods are Running"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.770535Z",
+  "report": {
+    "summary": "The most recent deployment introduced the errors: 2026-11-20T09:00:00Z (16059m before alert) rollout deployment/coredns ns=kube-system revision ? images=[] change-cause=\"\"",
+    "root_cause_category": "bad-release",
+    "root_cause": "The most recent deployment introduced the errors: 2026-11-20T09:00:00Z (16059m before alert) rollout deployment/coredns ns=kube-system revision ? images=[] change-cause=\"\"",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [
+          "E1"
+        ],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "3 change(s), newest first (alert time 2026-12-01T12:39:00Z):\n- 2026-11-20T09:00:00Z (16059m before alert) rollout deployment/coredns ns=kube-system revision ? images=[] change-cause=\"\"\n- 2026-11-20T09:00:00Z (16059m before alert) rollout deployment/checkout ns=shop revision ? images=[] change-cause=\"\"\n- ? (?) config configmap/coredns ns=kube-system modified (managers: ?)\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 4328,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4431,
+        "output_tokens": 190,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 8759,
+    "output_tokens": 194,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

@@ -1,0 +1,120 @@
+{
+  "alert": {
+    "source": "cloudwatch-alarm",
+    "title": "session-api-alb-5xx-rate",
+    "status": "ALARM",
+    "severity": null,
+    "description": "5xx (target + ELB) above 5% of requests on web-prod-alb for 3 consecutive minutes. Runbook: https://wiki.example.com/runbooks/web-alb-5xx",
+    "started_at": "2025-10-20T06:52:31Z",
+    "labels": {
+      "account": "123456789012",
+      "alarm_arn": "arn:aws:cloudwatch:us-east-1:123456789012:alarm:session-api-alb-5xx-rate",
+      "region": "us-east-1",
+      "sns_topic": "arn:aws:sns:us-east-1:123456789012:oncall-alerts"
+    },
+    "details": [
+      "state reason: Threshold Crossed: 3 out of the last 3 datapoints [61.2 (20/10/25 06:51:00), 58.7 (20/10/25 06:50:00), 44.9 (20/10/25 06:49:00)] were greater than the threshold (5.0) (minimum 3 datapoints for OK -> ALARM transition).",
+      "metric math e1 = 100*(m1+m2)/m3 (5xx rate %)",
+      "metric m1: AWS/ApplicationELB HTTPCode_Target_5XX_Count Sum/60s {LoadBalancer=app/web-prod-alb/7f3a9c1e5b2d4a60}",
+      "metric m2: AWS/ApplicationELB HTTPCode_ELB_5XX_Count Sum/60s {LoadBalancer=app/web-prod-alb/7f3a9c1e5b2d4a60}",
+      "metric m3: AWS/ApplicationELB RequestCount Sum/60s {LoadBalancer=app/web-prod-alb/7f3a9c1e5b2d4a60}",
+      "condition: GreaterThanThreshold 5.0 for 3 of 3 periods"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.830727Z",
+  "report": {
+    "summary": "No recent deployment found; cause unknown.",
+    "root_cause_category": "other",
+    "root_cause": "No recent deployment found; cause unknown.",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "3 change(s), newest first (alert time 2025-10-20T06:52:31Z):\n- 2025-10-20T06:31:05Z (21m before alert) rollout deployment/session-api ns=web revision 88 (current) images=[session-api:4.8.2] change-cause=\"\"\n- 2025-10-20T06:30:51Z (21m before alert) aws ecr:PutImage by role/github-actions-deploy (session GitHubActions-98765) params={\"imageTag\":\"4.8.2\",\"registryId\":\"123456789012\",\"repositoryName\":\"session-api\"}\n- 2025-01-01T00:00:00Z (420892m before alert) rollout deployment/session-api ns=web revision 87 images=[session-api:4.8.1] change-cause=\"\"\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 4261,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4409,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 3,
+      "usage": {
+        "input_tokens": 4762,
+        "output_tokens": 122,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 13432,
+    "output_tokens": 326,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

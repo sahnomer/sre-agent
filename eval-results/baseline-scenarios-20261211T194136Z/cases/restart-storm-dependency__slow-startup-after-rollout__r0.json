@@ -1,0 +1,100 @@
+{
+  "alert": {
+    "source": "synthetic",
+    "title": "Every replica of a service keeps restarting on failed liveness probes",
+    "status": "firing",
+    "severity": "high",
+    "description": "Restart counts rising on all replicas of one Deployment; Events show \"Liveness probe failed\" followed by \"failed liveness probe, will be restarted\"; Service returns 503s while pods cycle",
+    "started_at": "2026-12-01T09:27:51Z",
+    "labels": {},
+    "details": [
+      "symptom: Restart counts rising on all replicas of one Deployment",
+      "symptom: Events show \"Liveness probe failed\" followed by \"failed liveness probe, will be restarted\"",
+      "symptom: Service returns 503s while pods cycle"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.781458Z",
+  "report": {
+    "summary": "The most recent deployment introduced the errors: 2026-12-01T09:00:00Z (27m before alert) rollout deployment/invoice-api ns=billing revision ? images=[] change-cause=\"\"",
+    "root_cause_category": "bad-release",
+    "root_cause": "The most recent deployment introduced the errors: 2026-12-01T09:00:00Z (27m before alert) rollout deployment/invoice-api ns=billing revision ? images=[] change-cause=\"\"",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [
+          "E1"
+        ],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "2 change(s), newest first (alert time 2026-12-01T09:27:51Z):\n- 2026-12-01T09:00:00Z (27m before alert) rollout deployment/invoice-api ns=billing revision ? images=[] change-cause=\"\"\n- 2026-11-24T08:10:00Z (10157m before alert) rollout deployment/invoice-api ns=billing revision ? images=[] change-cause=\"\"\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 4431,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4517,
+        "output_tokens": 188,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 8948,
+    "output_tokens": 192,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

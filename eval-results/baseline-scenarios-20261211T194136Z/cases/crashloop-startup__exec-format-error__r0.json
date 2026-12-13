@@ -1,0 +1,100 @@
+{
+  "alert": {
+    "source": "synthetic",
+    "title": "Pod stuck in CrashLoopBackOff right after a deploy",
+    "status": "firing",
+    "severity": "high",
+    "description": "Pod status CrashLoopBackOff, restart count increasing; New ReplicaSet never becomes ready; rollout stalls (ProgressDeadlineExceeded); Container never reaches Ready; little or no application output",
+    "started_at": "2026-12-01T08:31:44Z",
+    "labels": {},
+    "details": [
+      "symptom: Pod status CrashLoopBackOff, restart count increasing",
+      "symptom: New ReplicaSet never becomes ready; rollout stalls (ProgressDeadlineExceeded)",
+      "symptom: Container never reaches Ready; little or no application output"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.767160Z",
+  "report": {
+    "summary": "The most recent deployment introduced the errors: 2026-12-01T08:02:00Z (29m before alert) rollout deployment/orders-api ns=orders revision 9 (current) images=[orders-api:2.5.0] change-cause=\"\"",
+    "root_cause_category": "bad-release",
+    "root_cause": "The most recent deployment introduced the errors: 2026-12-01T08:02:00Z (29m before alert) rollout deployment/orders-api ns=orders revision 9 (current) images=[orders-api:2.5.0] change-cause=\"\"",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [
+          "E1"
+        ],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "2 change(s), newest first (alert time 2026-12-01T08:31:44Z):\n- 2026-12-01T08:02:00Z (29m before alert) rollout deployment/orders-api ns=orders revision 9 (current) images=[orders-api:2.5.0] change-cause=\"\"\n- 2026-12-01T08:01:58Z (29m before alert) config configmap/orders-api-config ns=orders modified (managers: helm)\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 4436,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4525,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 8961,
+    "output_tokens": 204,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

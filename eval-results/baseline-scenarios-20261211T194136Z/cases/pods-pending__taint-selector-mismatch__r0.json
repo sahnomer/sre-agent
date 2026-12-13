@@ -1,0 +1,100 @@
+{
+  "alert": {
+    "source": "synthetic",
+    "title": "Pods stuck in Pending",
+    "status": "firing",
+    "severity": "high",
+    "description": "New pods stay in Pending for minutes; Deployment/StatefulSet has unavailable replicas; Rollout or scale-up does not complete; No application logs from the new pods (containers never started)",
+    "started_at": "2026-12-01T14:02:40Z",
+    "labels": {},
+    "details": [
+      "symptom: New pods stay in Pending for minutes; Deployment/StatefulSet has unavailable replicas",
+      "symptom: Rollout or scale-up does not complete",
+      "symptom: No application logs from the new pods (containers never started)"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.779455Z",
+  "report": {
+    "summary": "The most recent deployment introduced the errors: 2026-12-01T13:30:02Z (32m before alert) rollout deployment/model-server ns=ml revision 8 (current) images=[model-server:0.7.0] change-cause=\"\"",
+    "root_cause_category": "bad-release",
+    "root_cause": "The most recent deployment introduced the errors: 2026-12-01T13:30:02Z (32m before alert) rollout deployment/model-server ns=ml revision 8 (current) images=[model-server:0.7.0] change-cause=\"\"",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [
+          "E1"
+        ],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "2 change(s), newest first (alert time 2026-12-01T14:02:40Z):\n- 2026-12-01T13:30:02Z (32m before alert) rollout deployment/model-server ns=ml revision 8 (current) images=[model-server:0.7.0] change-cause=\"\"\n- 2026-11-22T10:15:00Z (13187m before alert) rollout deployment/model-server ns=ml revision 7 images=[model-server:0.6.4] change-cause=\"\"\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 4323,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4418,
+        "output_tokens": 200,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 8741,
+    "output_tokens": 204,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

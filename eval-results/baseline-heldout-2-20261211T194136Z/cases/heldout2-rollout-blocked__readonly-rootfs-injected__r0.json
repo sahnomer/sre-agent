@@ -1,0 +1,111 @@
+{
+  "alert": {
+    "source": "synthetic",
+    "title": "Held-out 2: rollout stuck after a platform change nobody connected to it",
+    "status": "firing",
+    "severity": "high",
+    "description": "Deployment exceeded its progress deadline; New pods are not created, or are created and crash",
+    "started_at": "2026-12-10T10:19:30Z",
+    "labels": {},
+    "details": [
+      "symptom: Deployment exceeded its progress deadline",
+      "symptom: New pods are not created, or are created and crash"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.885008Z",
+  "report": {
+    "summary": "No recent deployment found; cause unknown.",
+    "root_cause_category": "other",
+    "root_cause": "No recent deployment found; cause unknown.",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "3 change(s), newest first (alert time 2026-12-10T10:19:30Z):\n- 2026-12-10T09:40:38Z (38m before alert) rollout deployment/storefront-web ns=storefront revision 88 (current) images=[storefront-web:2026.12.2] change-cause=\"argocd: storefront-web 2026.12.2\"\n- 2026-12-10T09:40:37Z (38m before alert) config configmap/storefront-nginx ns=storefront modified (managers: argocd-controller)\n- 2026-12-03T11:00:00Z (10039m before alert) rollout deployment/storefront-web ns=storefront revision 87 images=[storefront-web:2026.12.1] change-cause=\"argocd: storefront-web 2026.12.1\"\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 3972,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4125,
+        "output_tokens": 225,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 3,
+      "usage": {
+        "input_tokens": 4517,
+        "output_tokens": 122,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 12614,
+    "output_tokens": 351,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

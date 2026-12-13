@@ -1,0 +1,116 @@
+{
+  "alert": {
+    "source": "alertmanager",
+    "title": "BillingAPIHighLatency",
+    "status": "firing",
+    "severity": "page",
+    "description": "billing-api p99 latency above 2s and 5xx above 2% — p99 = 4.4s, 5xx ratio = 3.2% over 10m",
+    "started_at": "2026-12-10T08:31:30Z",
+    "labels": {
+      "alertname": "BillingAPIHighLatency",
+      "cluster": "prod-euw1",
+      "service": "billing-api",
+      "severity": "page"
+    },
+    "details": [
+      "alert firing since 2026-12-10T08:31:30Z [namespace=billing]",
+      "generator: https://prometheus.example.com/graph?g0.expr=histogram_quantile%280.99%2C...%29"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.870976Z",
+  "report": {
+    "summary": "No recent deployment found; cause unknown.",
+    "root_cause_category": "other",
+    "root_cause": "No recent deployment found; cause unknown.",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "4 change(s), newest first (alert time 2026-12-10T08:31:30Z):\n- 2026-12-10T08:12:00Z (19m before alert) rollout deployment/billing-api ns=billing revision 140 (current) images=[billing-api:2.31.0] change-cause=\"billing-api 2.31.0: PDF invoice footer localisation\"\n- 2026-12-10T08:11:31Z (19m before alert) aws ecr:PutImage by role/github-actions-deploy (session GitHubActions-billing-api-5512) params={\"imageTag\":\"2.31.0\",\"registryId\":\"123456789012\",\"repositoryName\":\"billing-api\"}\n- 2026-12-09T16:02:10Z (989m before alert) aws ecr:PutImage by role/github-actions-deploy (session GitHubActions-invoice-tools-412) params={\"imageTag\":\"0.9.0\",\"registryId\":\"123456789012\",\"repositoryName\":\"invoice-tools\"}\n- 2026-12-04T10:00:00Z (8551m before alert) rollout deployment/billing-api ns=billing revision 139 images=[billing-api:2.30.4] change-cause=\"billing-api 2.30.4\"\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 4104,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4329,
+        "output_tokens": 229,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 3,
+      "usage": {
+        "input_tokens": 4725,
+        "output_tokens": 122,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 13158,
+    "output_tokens": 355,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

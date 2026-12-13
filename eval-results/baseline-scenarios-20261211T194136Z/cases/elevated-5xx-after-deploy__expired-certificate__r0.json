@@ -1,0 +1,108 @@
+{
+  "alert": {
+    "source": "cloudwatch-alarm",
+    "title": "orders-api-alb-5xx-rate",
+    "status": "ALARM",
+    "severity": null,
+    "description": "5xx (target + ELB) above 5% of requests on shop-prod-alb for 3 consecutive minutes. Runbook: https://wiki.example.com/runbooks/shop-alb-5xx",
+    "started_at": "2026-12-01T10:03:32Z",
+    "labels": {
+      "account": "123456789012",
+      "alarm_arn": "arn:aws:cloudwatch:eu-west-1:123456789012:alarm:orders-api-alb-5xx-rate",
+      "region": "eu-west-1",
+      "sns_topic": "arn:aws:sns:eu-west-1:123456789012:oncall-alerts"
+    },
+    "details": [
+      "state reason: Threshold Crossed: 3 out of the last 3 datapoints [16.411378555798688 (01/12/26 10:02:00), 16.87830687830688 (01/12/26 10:01:00), 16.239782016348773 (01/12/26 10:00:00)] were greater than the threshold (5.0) (minimum 3 datapoints for OK -> ALARM transition).",
+      "metric math e1 = 100*(m1+m2)/m3 (5xx rate %)",
+      "metric m1: AWS/ApplicationELB HTTPCode_Target_5XX_Count Sum/60s {LoadBalancer=app/shop-prod-alb/50dc6c495c0c9188}",
+      "metric m2: AWS/ApplicationELB HTTPCode_ELB_5XX_Count Sum/60s {LoadBalancer=app/shop-prod-alb/50dc6c495c0c9188}",
+      "metric m3: AWS/ApplicationELB RequestCount Sum/60s {LoadBalancer=app/shop-prod-alb/50dc6c495c0c9188}",
+      "condition: GreaterThanThreshold 5.0 for 3 of 3 periods"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.756312Z",
+  "report": {
+    "summary": "The most recent deployment introduced the errors: 2026-12-01T09:49:30Z (14m before alert) rollout deployment/orders-api ns=shop revision 13 (current) images=[orders-api:2.7.4] change-cause=\"bump aws-sdk-go-v2 patch version / logging tweak\"",
+    "root_cause_category": "bad-release",
+    "root_cause": "The most recent deployment introduced the errors: 2026-12-01T09:49:30Z (14m before alert) rollout deployment/orders-api ns=shop revision 13 (current) images=[orders-api:2.7.4] change-cause=\"bump aws-sdk-go-v2 patch version / logging tweak\"",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [
+          "E1"
+        ],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "5 change(s), newest first (alert time 2026-12-01T10:03:32Z):\n- 2026-12-01T09:49:30Z (14m before alert) rollout deployment/orders-api ns=shop revision 13 (current) images=[orders-api:2.7.4] change-cause=\"bump aws-sdk-go-v2 patch version / logging tweak\"\n- 2026-12-01T09:43:20Z (20m before alert) aws ecr:PutImage by role/github-actions-deploy (session GitHubActions-12407318842) params={\"imageManifest\":\"<407 chars elided>\",\"imageManifestMediaType\":\"application/vnd.oci.image.manifest.v1+json\",\"imageTag\":\"2.7.4\",\"registryId\":\"123456789012\",\"repositoryName\":\"orders-api\"}\n- 2026-12-01T08:46:00Z (77m before alert) aws ecr:PutImage by role/github-actions-deploy (session GitHubActions-12406611873) params={\"imageManifest\":\"<407 chars elided>\",\"imageManifestMediaType\":\"application/vnd.oci.image.manifest.v1+json\",\"imageTag\":\"4.19.2\",\"registryId\":\"123456789012\",\"repositoryName\":\"inventory-svc\"}\n- 2026-11-24T14:12:05Z (9831m before alert) rollout deployment/orders-api ns=shop revision 12 images=[orders-api:2.7.3] change-cause=\"deploy orders-api 2.7.3: fix pagination cursor\"\n- 2025-06-10T09:14:22Z (776209m before alert) config configmap/orders-api-config ns=shop modified (managers: ?)\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 4604,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4910,
+        "output_tokens": 224,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 9514,
+    "output_tokens": 228,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

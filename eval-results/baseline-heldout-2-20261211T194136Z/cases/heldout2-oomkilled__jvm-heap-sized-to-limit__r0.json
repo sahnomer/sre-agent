@@ -1,0 +1,111 @@
+{
+  "alert": {
+    "source": "synthetic",
+    "title": "Held-out 2: containers OOMKilled although the application looks fine",
+    "status": "firing",
+    "severity": "high",
+    "description": "Container restarts with last termination reason OOMKilled (exit code 137); The application's own memory metrics look healthy",
+    "started_at": "2026-12-07T09:30:00Z",
+    "labels": {},
+    "details": [
+      "symptom: Container restarts with last termination reason OOMKilled (exit code 137)",
+      "symptom: The application's own memory metrics look healthy"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.878189Z",
+  "report": {
+    "summary": "No recent deployment found; cause unknown.",
+    "root_cause_category": "other",
+    "root_cause": "No recent deployment found; cause unknown.",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "3 change(s), newest first (alert time 2026-12-07T09:30:00Z):\n- 2026-12-05T13:02:10Z (2667m before alert) config configmap/ledger-stream-config ns=ledger modified (managers: helm)\n- 2026-12-03T10:20:00Z (5710m before alert) rollout deployment/ledger-stream ns=ledger revision 14 (current) images=[ledger-stream:5.8.2] change-cause=\"helm upgrade ledger-stream: tune heap - pin Xms=Xmx to stop heap resizing (LEDG-412)\"\n- 2026-11-12T13:41:00Z (35749m before alert) rollout deployment/ledger-stream ns=ledger revision 13 images=[ledger-stream:5.8.2] change-cause=\"helm upgrade ledger-stream 5.8.2\"\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 3987,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4145,
+        "output_tokens": 247,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 3,
+      "usage": {
+        "input_tokens": 4559,
+        "output_tokens": 122,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 12691,
+    "output_tokens": 373,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

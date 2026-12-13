@@ -1,0 +1,111 @@
+{
+  "alert": {
+    "source": "synthetic",
+    "title": "Held-out 2: pods stay Pending while the cluster has spare capacity elsewhere",
+    "status": "firing",
+    "severity": "high",
+    "description": "New pods stay Pending with FailedScheduling events; Rollout or scale-out does not finish",
+    "started_at": "2026-12-10T10:39:12Z",
+    "labels": {},
+    "details": [
+      "symptom: New pods stay Pending with FailedScheduling events",
+      "symptom: Rollout or scale-out does not finish"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.881047Z",
+  "report": {
+    "summary": "No recent deployment found; cause unknown.",
+    "root_cause_category": "other",
+    "root_cause": "No recent deployment found; cause unknown.",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "3 change(s), newest first (alert time 2026-12-10T10:39:12Z):\n- 2026-12-10T10:05:01Z (34m before alert) rollout deployment/search-api ns=search revision 31 (current) images=[search-api:3.12.0] change-cause=\"argocd sync: search-api 3.12.0\"\n- 2026-12-09T16:40:12Z (1079m before alert) rollout deployment/search-ingest ns=search revision 1 (current) images=[search-ingest:1.0.3] change-cause=\"\"\n- 2026-11-26T14:20:00Z (19939m before alert) rollout deployment/search-api ns=search revision 30 images=[search-api:3.11.4] change-cause=\"argocd sync: search-api 3.11.4\"\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 3970,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4120,
+        "output_tokens": 216,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 3,
+      "usage": {
+        "input_tokens": 4504,
+        "output_tokens": 122,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 12594,
+    "output_tokens": 342,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}

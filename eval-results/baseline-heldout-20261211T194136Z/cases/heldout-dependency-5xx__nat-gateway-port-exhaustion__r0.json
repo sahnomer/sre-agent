@@ -1,0 +1,120 @@
+{
+  "alert": {
+    "source": "cloudwatch-alarm",
+    "title": "pricing-api-alb-5xx-rate",
+    "status": "ALARM",
+    "severity": null,
+    "description": "5xx (target + ELB) above 5% of requests on shop-prod-alb for 3 consecutive minutes. Runbook: https://wiki.example.com/runbooks/shop-alb-5xx",
+    "started_at": "2026-11-27T18:07:31Z",
+    "labels": {
+      "account": "123456789012",
+      "alarm_arn": "arn:aws:cloudwatch:eu-west-1:123456789012:alarm:pricing-api-alb-5xx-rate",
+      "region": "eu-west-1",
+      "sns_topic": "arn:aws:sns:eu-west-1:123456789012:oncall-alerts"
+    },
+    "details": [
+      "state reason: Threshold Crossed: 3 out of the last 3 datapoints [9.8 (27/11/26 18:06:00), 8.1 (27/11/26 18:05:00), 7.4 (27/11/26 18:04:00)] were greater than the threshold (5.0) (minimum 3 datapoints for OK -> ALARM transition).",
+      "metric math e1 = 100*(m1+m2)/m3 (5xx rate %)",
+      "metric m1: AWS/ApplicationELB HTTPCode_Target_5XX_Count Sum/60s {LoadBalancer=app/shop-prod-alb/50dc6c495c0c9188}",
+      "metric m2: AWS/ApplicationELB HTTPCode_ELB_5XX_Count Sum/60s {LoadBalancer=app/shop-prod-alb/50dc6c495c0c9188}",
+      "metric m3: AWS/ApplicationELB RequestCount Sum/60s {LoadBalancer=app/shop-prod-alb/50dc6c495c0c9188}",
+      "condition: GreaterThanThreshold 5.0 for 3 of 3 periods"
+    ]
+  },
+  "model_id": "baseline: blame latest deploy",
+  "prompt_id": "v1-757cf471",
+  "started_at": "2026-12-11T19:41:36.826665Z",
+  "report": {
+    "summary": "No recent deployment found; cause unknown.",
+    "root_cause_category": "other",
+    "root_cause": "No recent deployment found; cause unknown.",
+    "confidence": 0.6,
+    "impact": "Elevated error rate.",
+    "affected_resources": [],
+    "evidence": [
+      {
+        "source_refs": [],
+        "finding": "A deployment happened shortly before the alert.",
+        "quote": null
+      }
+    ],
+    "timeline": [],
+    "remediation": [
+      {
+        "action": "Roll back the latest deployment",
+        "horizon": "immediate"
+      }
+    ],
+    "ruled_out": [],
+    "open_questions": [
+      "Was the deploy actually related?"
+    ]
+  },
+  "stop_reason": {
+    "kind": "submitted"
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "tool": "deploy_history",
+      "args": {},
+      "output": "3 change(s), newest first (alert time 2026-11-27T18:07:31Z):\n- 2026-11-27T17:35:20Z (32m before alert) rollout deployment/pricing-api ns=pricing revision 54 (current) images=[pricing-api:8.12.0] change-cause=\"\"\n- 2026-11-27T17:35:12Z (32m before alert) config configmap/pricing-api-config ns=pricing modified (managers: argocd-controller)\n- 2025-01-01T00:00:00Z (1001887m before alert) rollout deployment/pricing-api ns=pricing revision 53 images=[pricing-api:8.12.0] change-cause=\"\"\n",
+      "is_error": false,
+      "elapsed_ms": 0
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "usage": {
+        "input_tokens": 4256,
+        "output_tokens": 4,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "deploy_history"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 2,
+      "usage": {
+        "input_tokens": 4387,
+        "output_tokens": 203,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    },
+    {
+      "step": 3,
+      "usage": {
+        "input_tokens": 4743,
+        "output_tokens": 122,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0
+      },
+      "tool_calls": [
+        "submit_report"
+      ],
+      "text": "",
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "input_tokens": 13386,
+    "output_tokens": 329,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "cost": {
+    "usd": 0.0
+  },
+  "latency_ms": 0
+}
