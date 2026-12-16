@@ -143,12 +143,16 @@ cargo run -p sre-agent-cli -- tools --fixture $F call deploy_history
 cargo run -p sre-agent-cli -- tools --fixture $F call logs_search --args '{"pattern":"healthz"}'
 ```
 
-Baselines on the catalog at the time of writing (31 cases consumed by sre-agent):
+Baselines on the catalog at the time of writing (64 cases consumed by sre-agent):
 
 | run | pass | category acc. | red herrings blamed | mean score |
 |---|---|---|---|---|
-| `oracle` (upper bound) | 31/31 | 100% | 0% | 1.00 |
-| `blame-deploy` (naive heuristic) | 0/31 | 3% | 19% | 0.14 |
+| `oracle` (upper bound) | 64/64 | 100% | 0% | 1.00 |
+| `blame-deploy` (naive heuristic) | 0/64 | 2% | 9% | 0.15 |
+
+**No real model has been measured yet.** These rows test the harness, not the agent: the oracle reads
+the answers, and the naive baseline shows that the score cannot be had by guessing. The live Bedrock
+path is implemented and tested against a scripted model only.
 
 Each run writes `scorecard.json`, `scorecard.md` and `cases/<scenario>__<variant>__r<k>.{md,json}`. The per-case files hold the full report, the evidence ledger, each step's tool calls and the token usage.
 
@@ -159,9 +163,6 @@ The runs recorded so far are kept in [`eval-results/`](eval-results):
 | `baseline-scenarios-*` (`blame-deploy` on this catalog) | 64 | 0/64 | 2% | 0.15 |
 | `baseline-heldout-*` (`blame-deploy` on a separate blind held-out set, not included in this repo) | 14 | 0/14 | 0% | 0.05 |
 | `baseline-heldout-2-*` (`blame-deploy` on a second blind held-out set, not included in this repo) | 16 | 0/16 | 0% | 0.05 |
-| `smoke-*` (Bedrock smoke tests) | 1–4 | — | — | — |
-
-The smoke runs produced no reports: they stopped on credential and model-access errors before the first model turn, and are kept as a record of the stop-reason handling.
 
 ## Live evaluation on Bedrock
 
@@ -308,4 +309,4 @@ Stubs and known gaps in this MVP:
 
 ## License
 
-MIT OR Apache-2.0
+[MIT](LICENSE)
